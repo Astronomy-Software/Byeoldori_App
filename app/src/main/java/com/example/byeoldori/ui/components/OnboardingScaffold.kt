@@ -86,19 +86,17 @@ fun OnboardingScaffold(
 
 @Composable
 fun ProfileStep(
-    onNext: (nickname: String, birth6: String) -> Unit = { _, _ -> }
+    onNext: (nickname: String) -> Unit = {}
 ) {
     var nickname by rememberSaveable { mutableStateOf("") }
-    var birth by rememberSaveable { mutableStateOf("") } // YYMMDD
 
     val nicknameOk = nickname.trim().length in 2..12
-    val birthOk = birth.matches(Regex("""\d{6}"""))
-    val canNext = nicknameOk && birthOk
+    val canNext = nicknameOk
 
     OnboardingScaffold(
         illustration = R.drawable.byeoldori,
         body = {
-            Text("앱을 실행하기에 앞서 닉네임과 생년월일을 알려줘!!",
+            Text("앱을 실행하기에 앞서 닉네임을 알려줘!!",
                 color = Color.White, fontSize = 16.sp)
             InputForm(
                 label = "닉네임",
@@ -107,18 +105,11 @@ fun ProfileStep(
                 placeholder = "닉네임을 입력해 주세요",
                 modifier = Modifier.fillMaxWidth()
             )
-            InputForm(
-                label = "생년월일",
-                value = birth,
-                onValueChange = { s -> birth = s.filter(Char::isDigit).take(6) },
-                placeholder = "YYMMDD 예) 000710",
-                modifier = Modifier.fillMaxWidth()
-            )
         },
         bottom = {
             WideButton(
                 text = "다음으로",
-                onClick = { onNext(nickname.trim(), birth) },
+                onClick = { onNext(nickname.trim()) },
                 enabled = canNext
             )
         }

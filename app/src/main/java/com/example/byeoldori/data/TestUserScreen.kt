@@ -163,7 +163,6 @@ fun TestUserScreen(
                 when (data) {
                     is UserProfile -> {
                         Text("닉네임: ${data.nickname ?: "-"}")
-                        Text("생일: ${data.birthdate ?: "-"}")
                     }
                     else -> Text(data.toString())
                 }
@@ -182,7 +181,6 @@ fun TestUserScreen(
 
         // 프로필 수정용 입력창
         var nickname by remember { mutableStateOf("") }
-        var birthdate by remember { mutableStateOf("") }
 
         OutlinedTextField(
             value = nickname,
@@ -190,17 +188,11 @@ fun TestUserScreen(
             label = { Text("닉네임") },
             modifier = Modifier.fillMaxWidth()
         )
-        OutlinedTextField(
-            value = birthdate,
-            onValueChange = { birthdate = it },
-            label = { Text("생년월일 (yyyy-MM-dd)") },
-            modifier = Modifier.fillMaxWidth()
-        )
 
         Button(
             onClick = {
-                vm.updateMe(UpdateUserProfile(nickname.ifBlank { null }, birthdate.ifBlank { null }))
-                nickname = ""; birthdate = ""
+                vm.updateMe(UpdateUserProfile(nickname = nickname.ifBlank { null }))
+                nickname = ""
             },
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         ) {

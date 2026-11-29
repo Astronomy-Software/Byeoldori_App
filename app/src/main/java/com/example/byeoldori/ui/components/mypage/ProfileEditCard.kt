@@ -38,7 +38,6 @@ fun ProfileEditCard(
 
     var nickname by rememberSaveable(me?.nickname) { mutableStateOf(me?.nickname.orEmpty()) }
     var phone by rememberSaveable(me?.phone) { mutableStateOf(me?.phone.orEmpty()) }
-    var birthdate by rememberSaveable(me?.birthdate) { mutableStateOf(me?.birthdate.orEmpty()) }
 
     val ui by userVm.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -159,12 +158,6 @@ fun ProfileEditCard(
                 label = { Text("전화번호", color = Color.White) },
                 modifier = Modifier.fillMaxWidth()
             )
-            OutlinedTextField(
-                value = birthdate,
-                onValueChange = { birthdate = it },
-                label = { Text("생년월일 (yyyy-MM-dd)",color = Color.White) },
-                modifier = Modifier.fillMaxWidth()
-            )
 
             Spacer(Modifier.height(8.dp))
 
@@ -183,8 +176,7 @@ fun ProfileEditCard(
                     onClick = {
                         val body = UpdateUserProfile(
                             nickname = nickname.takeIf { it.isNotBlank() },
-                            phone = phone.takeIf { it.isNotBlank() },
-                            birthdate = birthdate.takeIf { it.isNotBlank() }
+                            phone = phone.takeIf { it.isNotBlank() }
                         )
                         pendingSave = true
                         userVm.updateMe(body)

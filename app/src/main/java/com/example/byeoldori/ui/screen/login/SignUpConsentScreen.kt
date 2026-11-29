@@ -106,7 +106,7 @@ fun SignUpConsentContent(
                 AgreementCheckBox(
                     checked = agreeProfile,
                     onCheckedChange = onProfileChange,
-                    text = "프로필 정보(닉네임·생년월일 등) 제공 동의 (필수)",
+                    text = "프로필 정보(닉네임 등) 제공 동의 (필수)",
                     modifier = Modifier.width(contentWidth)
                 )
                 Spacer(Modifier.height(10.dp))

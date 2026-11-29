@@ -15,8 +15,7 @@ data class UserDto(
 @JsonClass(generateAdapter = true)
 data class UpdateUserProfile(
     val nickname: String? = null,
-    val phone: String? = null,
-    val birthdate: String? = null // yyyy-MM-dd
+    val phone: String? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -31,7 +30,6 @@ data class UserProfile(
     val name: String,
     val phone: String?,
     val nickname: String?,
-    val birthdate: String?, // yyyy-MM-dd
     val emailVerified: Boolean,
     val lastLoginAt: String?,
     val roles: List<String>,

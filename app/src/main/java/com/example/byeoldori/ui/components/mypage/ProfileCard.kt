@@ -165,7 +165,6 @@ fun MyProfileContent(
                 LabeledActionRow(label = "닉네임", value = me?.nickname ?: "—")
                 LabeledActionRow(label = "이메일", value = me?.email ?: "—")
                 LabeledActionRow(label = "전화번호", value = me?.phone ?: "—")
-                LabeledActionRow(label = "생년월일", value = me?.birthdate ?: "—")
 //                LabeledActionRow(
 //                    label = "권한",
 //                    value = (me?.roles ?: emptyList()).joinToString(", ").ifBlank { "—" }
